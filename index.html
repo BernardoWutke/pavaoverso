@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PavaoVerso — Wiki de Origens</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #0f0f1a;
+    color: #e0e0e0;
+    min-height: 100vh;
+  }
+
+  header {
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    border-bottom: 2px solid #f5a623;
+    padding: 2rem;
+    text-align: center;
+  }
+
+  header h1 {
+    font-size: 2.5rem;
+    color: #f5a623;
+    letter-spacing: 2px;
+  }
+
+  header p {
+    color: #aaa;
+    margin-top: 0.5rem;
+    font-size: 1rem;
+  }
+
+  nav {
+    background: #16213e;
+    padding: 1rem 2rem;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    border-bottom: 1px solid #2a2a4a;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  nav a {
+    color: #aaa;
+    text-decoration: none;
+    font-size: 0.85rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    border: 1px solid #2a2a4a;
+    transition: all 0.2s;
+  }
+
+  nav a:hover { color: #f5a623; border-color: #f5a623; }
+
+  main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+
+  .section-title {
+    font-size: 1.5rem;
+    color: #f5a623;
+    margin: 2.5rem 0 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #2a2a4a;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .origins-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .origin-card {
+    background: #1a1a2e;
+    border: 1px solid #2a2a4a;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+
+  .origin-card:hover {
+    transform: translateY(-3px);
+    border-color: #f5a623;
+  }
+
+  .card-header {
+    padding: 1rem 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .card-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+  }
+
+  .card-header h3 {
+    font-size: 1.1rem;
+    color: #fff;
+  }
+
+  .card-header .tag {
+    font-size: 0.7rem;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-top: 2px;
+    display: inline-block;
+  }
+
+  .tag-vanilla { background: #2a3a2a; color: #7ec87e; }
+  .tag-magic   { background: #2a1a3a; color: #b87ec8; }
+
+  .card-body {
+    padding: 0 1.25rem 1.25rem;
+  }
+
+  .ability {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 0.4rem;
+    font-size: 0.85rem;
+    line-height: 1.5;
+  }
+
+  .ability-icon { flex-shrink: 0; margin-top: 1px; }
+
+  .ability.positive .ability-icon::before { content: '✦'; color: #7ec87e; }
+  .ability.negative .ability-icon::before { content: '✖'; color: #e25c5c; }
+  .ability.neutral  .ability-icon::before { content: '◆'; color: #f5a623; }
+
+  .ability.positive { color: #c8e6c9; }
+  .ability.negative { color: #ffcdd2; }
+  .ability.neutral  { color: #ffe0b2; }
+
+  .divider {
+    height: 1px;
+    background: #2a2a4a;
+    margin: 0.75rem 0;
+  }
+
+  .info-box {
+    background: #16213e;
+    border: 1px solid #2a2a4a;
+    border-radius: 10px;
+    padding: 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .info-box h3 { color: #f5a623; margin-bottom: 0.5rem; }
+  .info-box p  { color: #aaa; font-size: 0.9rem; line-height: 1.6; }
+
+  footer {
+    text-align: center;
+    padding: 2rem;
+    color: #555;
+    font-size: 0.8rem;
+    border-top: 1px solid #2a2a4a;
+    margin-top: 3rem;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🦚 PavaoVerso — Wiki de Origens</h1>
+  <p>Guia completo de todas as origens disponíveis no servidor</p>
+</header>
+
+<nav>
+  <a href="#como-funciona">Como funciona</a>
+  <a href="#vanilla">Origens Vanilla</a>
+  <a href="#magic">Origens Mágicas</a>
+</nav>
+
+<main>
+
+  <div id="como-funciona">
+    <div class="section-title">📖 Como funciona</div>
+    <div class="info-box">
+      <h3>Escolhendo sua origem</h3>
+      <p>Ao entrar no servidor pela primeira vez, você deverá escolher uma origem. Cada origem oferece habilidades únicas e fraquezas que mudam completamente a forma de jogar. Escolha com cuidado — sua origem define quem você é no PavaoVerso!</p>
+    </div>
+    <div class="info-box">
+      <h3>Legenda</h3>
+      <p>
+        <span style="color:#7ec87e">✦ Verde</span> — Vantagem ou habilidade positiva<br>
+        <span style="color:#e25c5c">✖ Vermelho</span> — Desvantagem ou fraqueza<br>
+        <span style="color:#f5a623">◆ Laranja</span> — Habilidade especial ou neutra
+      </p>
+    </div>
+  </div>
+
+  <div id="vanilla">
+    <div class="section-title">⚔️ Origens Vanilla</div>
+    <div class="origins-grid">
+
+      <div class="origin-card">
+        <div class="card-header">
+          <div class="card-icon" style="background:#2a2a3a">👤</div>
+          <div>
+            <h3>Humano</h3>
+            <span class="tag tag-vanilla">Vanilla</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="ability neutral"><span class="ability-icon"></span>Experiência normal, sem vantagens ou desvantagens</div>
+        </div>
+      </div>
+
+      <div class="origin-card">
+        <div class="card-header">
+          <div class="card-icon" style="background:#2a1a1a">🕷️</div>
+          <div>
+            <h3>Arácnide</h3>
+            <span class="tag tag-vanilla">Vanilla</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="ability positive"><span class="ability-icon"></span>Escala qualquer superfície sólida</div>
+          <div class="ability positive"><span class="ability-icon"></span>Se move dentro de teias, pode fabricar teias com 2 fios</div>
+          <div class="ability positive"><span class="ability-icon"></span>Prende inimigos em teias ao acertar</div>
+          <div class="ability positive"><span class="ability-icon"></span>Vê brilho em mobs dentro de teias</div>
+          <div class="divider"></div>
+          <div class="ability negative"><span class="ability-icon"></span>Só pode comer carne</div>
+          <div class="ability negative"><span class="ability-icon"></span>Apenas 7 corações</div>
+          <div class="ability negative"><span class="ability-icon"></span>Mais vulnerável a Bane of Arthropods</div>
+        </div>
+      </div>
+
+      <div class="origin-card">
+        <div class="card-header">
+          <div class="card-icon" style="background:#1a2a3a">🦅</div>
+          <div>
+            <h3>Aviário</h3>
+            <span class="tag tag-vanilla">Vanilla</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="ability positive"><span class="ability-icon"></span>Queda lenta ao não agachar</div>
+          <div class="ability positive"><span class="ability-icon"></span>Move-se mais rápido que jogadores normais</div>
+          <div class="ability positive"><span class="ability-icon"></span>Bota um ovo ao dormir a noite toda</div>
+          <div class="divider"></div>
+          <div class="ability negative"><span class="ability-icon"></span>Só pode dormir acima de Y 86</div>
+          <div class="ability negative"><span class="ability-icon"></span>Não pode comer carne</div>
+        </div>
+      </div>
+
+      <div class="origin-card">
+        <div class="card-header">
+          <div class="card-icon" style="background:#3a1a0a">🔥</div>
+          <div>
+            <h3>Blazeborn</h3>
+            <span class="tag tag-vanilla">Vanilla</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="ability positive"><span class="ability-icon"></span>Imune a todo dano de fogo</div>
+          <div class="ability positive"><span class="ability-icon"></span>Causa dano extra quando em chamas</div>
+          <div class="ability positive"><span class="ability-icon"></span>Não pode ser envenenado</div>
+          <div class="divider"></div>
+          <div class="ability negative"><span class="ability-icon"></span>Spawn padrão no Nether</div>
+          <div class="ability negative"><span class="ability-icon"></span>Toma dano na água</div>
+          <div class="ability negative"><span class="ability-icon"></span>Toma dano de bolas de neve e poções</div>
+        </div>
+      </div>
+
+      <div class="origin-card">
+        <div class="card-header">
+          <div class="card-icon" style="background:#1a2a1a">🪂</div>
+          <div>
+            <h3>Elítriano</h3>
+            <span class="tag tag-vanilla">Vanilla</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="ability positive"><span class="ability-icon"></span>Plana sem elytra com duplo clique no pulo</div>
+          <div class="ability positive"><span class="ability-icon"></span>Causa dano dobrado ao planar</div>
+          <div class="divider"></div>
+          <div class="ability negative"><span class="ability-icon"></span>Não pode usar armadura melhor que correntes</div>
+          <div class="ability negative"><span class="ability-icon"></span>Fica lento com bloco acima da cabeça</div>
+          <div class="ability negative"><span class="ability-icon"></span>Toma dano cinético dobrado</div>
+        </div>
+      </div>
+
+      <div class="origin-card">
+        <div class="card-header">
+          <div class="card-icon" style="background:#0a1a2a">🌀</div>
+          <div>
+            <h3>Enderian</h3>
+            <span class="tag tag-vanilla">Vanilla</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="ability positive"><span class="ability-icon"></span>Joga pérola do fim a cada 30 segundos</div>
+          <div class="divider"></div>
+          <div class="ability negative"><span class="ability-icon"></span>Toma dano na água e poções</div>
+          <div class="ability negative"><span class="ability-icon"></span>Fica enjoado com abóboras</div>
+        </div>
+      </div>
+
+      <div class="origin-card">
+        <div class="card-header">
+          <div class="card-icon" style="background:#1a2a1a">🐱</div>
+          <div>
+            <h3>Felino</h3>
+            <span class="tag tag-vanilla">Vanilla</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="ability positive"><span class="ability-icon"></span>Não toma dano de queda</div>
+          <div class="ability positive"><span class="ability-icon"></span>Pula mais alto ao correr</div>
+          <div class="ability positive"><span class="ability-icon"></span>Passos não ativam Sculk Sensors</div>
+          <div class="ability positive"><span class="ability-icon"></span>Assusta Creepers</div>
+          <div class="ability positive"><span class="ability-icon"></span>Visão noturna fora da água</div>
+          <div class="divider"></div>
+          <div class="ability negative"><span class="ability-icon"></span>Apenas 9 corações</div>
+          <div class="ability negative"><span class="ability-icon"></span>Não quebra pedra natural em grupos de 3+</div>
+        </div>
+      </div>
+
+      <div class="origin-card">
+        <div class="card-header">
+          <div class="card-icon" style="background:#0a1a2a">🧜</div>
+          <div>
+            <h3>Merling</h3>
+            <span class="tag tag-vanilla">Vanilla</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="ability positive"><span class="ability-icon"></span>Respira na água</div>
+          <div class="ability positive"><span class="ability-icon"></span>Visão clara embaixo d'água</div>
+          <div class="ability positive"><span class="ability-icon"></span>Quebra blocos e nada mais rápido na água</div>
+          <div class="divider"></div>
+          <div class="ability negative"><span class="ability-icon"></span>Não respira fora da água</div>
+          <div class="ability negative"><span class="ability-icon"></span>Toma dano extra de Impaling</div>
+        </div>
+      </div>
+
+      <div class="origin-card">
+        <div class="card-header">
+          <div class="card-icon" style="background:#1a0a2a">👻</div>
+          <div>
+            <h3>Phantom</h3>
+            <span class="tag tag-vanilla">Vanilla</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="ability positive"><span class="ability-icon"></span>Atravessa blocos em Forma Fantasma</div>
+          <div class="ability positive"><span class="ability-icon"></span>Invisível em Forma Fantasma</div>
+          <div class="divider"></div>
+          <div class="ability negative"><span class="ability-icon"></span>Queima à luz do dia fora da Forma Fantasma</div>
+          <div class="ability negative"><span class="ability-icon"></span>Perde fome mais rápido em Forma Fantasma</div>
+          <div class="ability negative"><span class="ability-icon"></span>Apenas 7 corações</div>
+        </div>
+      </div>
+
+      <div class="origin-card">
+        <div class="card-header">
+          <div class="card-icon" style="background:#2a2a1a">🐚</div>
+          <div>
+            <h3>Shulk</h3>
+            <span class="tag tag-vanilla">Vanilla</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="ability positive"><span class="ability-icon"></span>9 slots de inventário que não são perdidos ao morrer</div>
+          <div class="ability positive"><span class="ability-icon"></span>Defesa natural sem armadura</div>
+          <div class="ability positive"><span class="ability-icon"></span>Quebra pedra natural sem picareta</div>
+          <div class="divider"></div>
+          <div class="ability negative"><span class="ability-icon"></span>Não pode usar escudo</div>
+          <div class="ability negative"><span class="ability-icon"></span>Perde fome mais rápido</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div id="magic">
+    <div class="section-title">✨ Origens Mágicas</div>
+    <div class="info-box">
+      <h3>Atenção</h3>
+      <p>Todas as origens mágicas têm apenas 3 corações ao tocar água. Planeje suas aventuras aquáticas com cuidado!</p>
+    </div>
+    <div class="origins-grid">
+
+      <div class="origin-card">
+        <div class="card-header">
+          <div class="card-icon" style="background:#1a2a1a">⚗️</div>
+          <div>
+            <h3>Alquimista</h3>
+            <span class="tag tag-magic">Magia</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="ability positive"><span class="ability-icon"></span>Poções bebidas e lançadas são um nível mais fortes e duram o dobro</div>
+          <div class="ability positive"><span class="ability-icon"></span>Clique direito em cobre transforma em ouro (e vice-versa)</div>
+          <div class="divider"></div>
+          <div class="ability negative"><span class="ability-icon"></span>Causa apenas 0.75x de dano</div>
+          <div class="ability negative"><span class="ability-icon"></span>Apenas 3 corações ao tocar água</div>
+        </div>
+      </div>
+
+      <div class="origin-card">
+        <div class="card-header">
+          <div class="card-icon" style="background:#1a1a2a">🔮</div>
+          <div>
+            <h3>Telecinético</h3>
+            <span class="tag tag-magic">Magia</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="ability positive"><span class="ability-icon"></span>Interage com blocos e entidades de maior distância</div>
+          <div class="ability positive"><span class="ability-icon"></span>Drops de entidades e blocos vão direto ao inventário</div>
+          <div class="divider"></div>
+          <div class="ability negative"><span class="ability-icon"></span>Causa apenas 0.75x de dano</div>
+          <div class="ability negative"><span class="ability-icon"></span>Apenas 3 corações ao tocar água</div>
+        </div>
+      </div>
+
+      <div class="origin-card">
+        <div class="card-header">
+          <div class="card-icon" style="background:#1a2a1a">💚</div>
+          <div>
+            <h3>Curandeiro</h3>
+            <span class="tag tag-magic">Magia</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="ability positive"><span class="ability-icon"></span>Sobrevive à morte uma vez a cada 10 minutos</div>
+          <div class="ability positive"><span class="ability-icon"></span>Clique direito em algo dá Regeneration 2 por 10 segundos</div>
+          <div class="ability positive"><span class="ability-icon"></span>Regeneration 2 infinito ao ficar parado</div>
+          <div class="divider"></div>
+          <div class="ability negative"><span class="ability-icon"></span>Causa apenas 0.75x de dano</div>
+          <div class="ability negative"><span class="ability-icon"></span>Apenas 3 corações ao tocar água</div>
+        </div>
+      </div>
+
+      <div class="origin-card">
+        <div class="card-header">
+          <div class="card-icon" style="background:#2a1a2a">👁️</div>
+          <div>
+            <h3>Hipnotizador</h3>
+            <span class="tag tag-magic">Magia</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="ability positive"><span class="ability-icon"></span>Clique direito em monstro faz ele atacar o último alvo que você acertou</div>
+          <div class="ability positive"><span class="ability-icon"></span>Clique direito em jogador dá Nausea por 30 segundos</div>
+          <div class="divider"></div>
+          <div class="ability negative"><span class="ability-icon"></span>Causa apenas 0.75x de dano</div>
+          <div class="ability negative"><span class="ability-icon"></span>Apenas 3 corações ao tocar água</div>
+        </div>
+      </div>
+
+      <div class="origin-card">
+        <div class="card-header">
+          <div class="card-icon" style="background:#1a0a0a">💀</div>
+          <div>
+            <h3>Necromante</h3>
+            <span class="tag tag-magic">Magia</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="ability positive"><span class="ability-icon"></span>Mortos-vivos próximos atacam o que você atacar</div>
+          <div class="ability positive"><span class="ability-icon"></span>Ressuscita jogadores mortos próximos com soco no ar</div>
+          <div class="ability positive"><span class="ability-icon"></span>Mais vida e dano no Nether</div>
+          <div class="ability positive"><span class="ability-icon"></span>Mortos-vivos não te atacam sem provocação</div>
+          <div class="divider"></div>
+          <div class="ability negative"><span class="ability-icon"></span>Menos vida e dano fora do Nether</div>
+          <div class="ability negative"><span class="ability-icon"></span>Aldeões recusam negociar com você</div>
+          <div class="ability negative"><span class="ability-icon"></span>Apenas 3 corações ao tocar água</div>
+        </div>
+      </div>
+
+      <div class="origin-card">
+        <div class="card-header">
+          <div class="card-icon" style="background:#1a1a1a">👤</div>
+          <div>
+            <h3>Espírito</h3>
+            <span class="tag tag-magic">Magia</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="ability positive"><span class="ability-icon"></span>Passos não ativam Sculk Sensors</div>
+          <div class="ability positive"><span class="ability-icon"></span>Invisível ao ficar parado</div>
+          <div class="ability positive"><span class="ability-icon"></span>Mais vida e dano no Nether</div>
+          <div class="divider"></div>
+          <div class="ability negative"><span class="ability-icon"></span>Menos vida e dano fora do Nether</div>
+          <div class="ability negative"><span class="ability-icon"></span>Apenas 3 corações ao tocar água</div>
+        </div>
+      </div>
+
+      <div class="origin-card">
+        <div class="card-header">
+          <div class="card-icon" style="background:#1a0a2a">🩸</div>
+          <div>
+            <h3>Bruxo</h3>
+            <span class="tag tag-magic">Magia</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="ability positive"><span class="ability-icon"></span>Absorve vida ao matar — até 30 corações extras</div>
+          <div class="ability positive"><span class="ability-icon"></span>Aplica efeito negativo ao acertar por 15 segundos</div>
+          <div class="ability positive"><span class="ability-icon"></span>Mortos-vivos não te atacam sem provocação</div>
+          <div class="divider"></div>
+          <div class="ability negative"><span class="ability-icon"></span>Não pode usar encantamentos ou poções</div>
+          <div class="ability negative"><span class="ability-icon"></span>Aldeões recusam negociar com você</div>
+          <div class="ability negative"><span class="ability-icon"></span>Apenas 3 corações ao tocar água</div>
+        </div>
+      </div>
+
+      <div class="origin-card">
+        <div class="card-header">
+          <div class="card-icon" style="background:#0a0a1a">🌑</div>
+          <div>
+            <h3>Shadowmancer</h3>
+            <span class="tag tag-magic">Magia</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="ability positive"><span class="ability-icon"></span>Completamente invisível e ininteragível no escuro</div>
+          <div class="ability positive"><span class="ability-icon"></span>Dano aumentado no escuro</div>
+          <div class="divider"></div>
+          <div class="ability negative"><span class="ability-icon"></span>Pega fogo na luz (até de tochas)</div>
+          <div class="ability negative"><span class="ability-icon"></span>Dano reduzido na luz</div>
+          <div class="ability negative"><span class="ability-icon"></span>Toma dano dobrado de fogo</div>
+          <div class="ability negative"><span class="ability-icon"></span>Fire Resistance não funciona</div>
+          <div class="ability negative"><span class="ability-icon"></span>Apenas 3 corações ao tocar água</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  PavaoVerso 2026 — Wiki de Origens • mc.pavaoverso.bernardowo.dev
+</footer>
+
+</body>
+</html>
