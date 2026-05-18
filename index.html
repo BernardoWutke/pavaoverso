@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PavaoVerso — Wiki de Origens</title>
+<title>PavaoVerso — Wiki de Skills</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -21,23 +21,14 @@
     text-align: center;
   }
 
-  header h1 {
-    font-size: 2.5rem;
-    color: #f5a623;
-    letter-spacing: 2px;
-  }
-
-  header p {
-    color: #aaa;
-    margin-top: 0.5rem;
-    font-size: 1rem;
-  }
+  header h1 { font-size: 2.5rem; color: #f5a623; letter-spacing: 2px; }
+  header p  { color: #aaa; margin-top: 0.5rem; font-size: 1rem; }
 
   nav {
     background: #16213e;
-    padding: 1rem 2rem;
+    padding: 0.75rem 2rem;
     display: flex;
-    gap: 1rem;
+    gap: 0.5rem;
     flex-wrap: wrap;
     border-bottom: 1px solid #2a2a4a;
     position: sticky;
@@ -48,111 +39,22 @@
   nav a {
     color: #aaa;
     text-decoration: none;
-    font-size: 0.85rem;
-    padding: 0.25rem 0.75rem;
+    font-size: 0.8rem;
+    padding: 0.2rem 0.6rem;
     border-radius: 20px;
     border: 1px solid #2a2a4a;
     transition: all 0.2s;
   }
-
   nav a:hover { color: #f5a623; border-color: #f5a623; }
 
-  main {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 2rem;
-  }
+  main { max-width: 1100px; margin: 0 auto; padding: 2rem; }
 
   .section-title {
-    font-size: 1.5rem;
+    font-size: 1.4rem;
     color: #f5a623;
     margin: 2.5rem 0 1rem;
     padding-bottom: 0.5rem;
     border-bottom: 1px solid #2a2a4a;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-
-  .origins-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-    gap: 1.25rem;
-  }
-
-  .origin-card {
-    background: #1a1a2e;
-    border: 1px solid #2a2a4a;
-    border-radius: 12px;
-    overflow: hidden;
-    transition: transform 0.2s, border-color 0.2s;
-  }
-
-  .origin-card:hover {
-    transform: translateY(-3px);
-    border-color: #f5a623;
-  }
-
-  .card-header {
-    padding: 1rem 1.25rem;
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-  }
-
-  .card-icon {
-    width: 44px;
-    height: 44px;
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.4rem;
-    flex-shrink: 0;
-  }
-
-  .card-header h3 {
-    font-size: 1.1rem;
-    color: #fff;
-  }
-
-  .card-header .tag {
-    font-size: 0.7rem;
-    padding: 2px 8px;
-    border-radius: 10px;
-    margin-top: 2px;
-    display: inline-block;
-  }
-
-  .tag-vanilla { background: #2a3a2a; color: #7ec87e; }
-  .tag-magic   { background: #2a1a3a; color: #b87ec8; }
-
-  .card-body {
-    padding: 0 1.25rem 1.25rem;
-  }
-
-  .ability {
-    display: flex;
-    gap: 0.5rem;
-    margin-bottom: 0.4rem;
-    font-size: 0.85rem;
-    line-height: 1.5;
-  }
-
-  .ability-icon { flex-shrink: 0; margin-top: 1px; }
-
-  .ability.positive .ability-icon::before { content: '✦'; color: #7ec87e; }
-  .ability.negative .ability-icon::before { content: '✖'; color: #e25c5c; }
-  .ability.neutral  .ability-icon::before { content: '◆'; color: #f5a623; }
-
-  .ability.positive { color: #c8e6c9; }
-  .ability.negative { color: #ffcdd2; }
-  .ability.neutral  { color: #ffe0b2; }
-
-  .divider {
-    height: 1px;
-    background: #2a2a4a;
-    margin: 0.75rem 0;
   }
 
   .info-box {
@@ -160,11 +62,112 @@
     border: 1px solid #2a2a4a;
     border-radius: 10px;
     padding: 1.25rem;
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.25rem;
+  }
+  .info-box h3 { color: #f5a623; margin-bottom: 0.4rem; font-size: 1rem; }
+  .info-box p  { color: #aaa; font-size: 0.88rem; line-height: 1.7; }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.1rem;
   }
 
-  .info-box h3 { color: #f5a623; margin-bottom: 0.5rem; }
-  .info-box p  { color: #aaa; font-size: 0.9rem; line-height: 1.6; }
+  .skill-card {
+    background: #1a1a2e;
+    border: 1px solid #2a2a4a;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+  .skill-card:hover { transform: translateY(-3px); border-color: #f5a623; }
+
+  .card-header {
+    padding: 0.9rem 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+
+  .card-icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; flex-shrink: 0;
+  }
+
+  .card-header h3 { font-size: 1rem; color: #fff; }
+
+  .card-tag {
+    font-size: 0.68rem;
+    padding: 2px 7px;
+    border-radius: 10px;
+    margin-top: 2px;
+    display: inline-block;
+  }
+  .tag-combat  { background: #3a1a1a; color: #e27e7e; }
+  .tag-gather  { background: #1a2a1a; color: #7ec87e; }
+  .tag-magic   { background: #1a1a3a; color: #9e9ee0; }
+
+  .card-body { padding: 0 1.1rem 1.1rem; }
+
+  .stat-row {
+    display: flex; gap: 0.4rem; flex-wrap: wrap;
+    margin-bottom: 0.5rem;
+  }
+
+  .stat-badge {
+    font-size: 0.72rem;
+    padding: 2px 8px;
+    border-radius: 8px;
+    background: #2a2a4a;
+    color: #c0c0e0;
+  }
+
+  .ability-list { list-style: none; }
+  .ability-list li {
+    font-size: 0.82rem;
+    color: #bbb;
+    padding: 0.25rem 0;
+    border-bottom: 1px solid #1e1e2e;
+    display: flex; gap: 0.4rem;
+  }
+  .ability-list li:last-child { border-bottom: none; }
+  .ability-list li::before { content: '◆'; color: #f5a623; flex-shrink: 0; font-size: 0.65rem; margin-top: 3px; }
+
+  .mana-badge {
+    display: inline-block;
+    font-size: 0.7rem;
+    background: #1a1a3a;
+    border: 1px solid #5555aa;
+    color: #aaaaee;
+    padding: 1px 7px;
+    border-radius: 8px;
+    margin-top: 0.4rem;
+  }
+
+  .source-tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    background: #1a2a1a;
+    color: #7ec87e;
+    padding: 1px 6px;
+    border-radius: 6px;
+    margin: 1px;
+  }
+
+  .divider { height: 1px; background: #2a2a4a; margin: 0.6rem 0; }
+
+  .cmd-block {
+    background: #0f0f1a;
+    border: 1px solid #2a2a4a;
+    border-radius: 8px;
+    padding: 0.6rem 1rem;
+    font-family: monospace;
+    font-size: 0.85rem;
+    color: #f5a623;
+    margin: 0.4rem 0;
+  }
 
   footer {
     text-align: center;
@@ -179,371 +182,552 @@
 <body>
 
 <header>
-  <h1>🦚 PavaoVerso — Wiki de Origens</h1>
-  <p>Guia completo de todas as origens disponíveis no servidor</p>
+  <h1>🦚 PavaoVerso — Wiki de Skills</h1>
+  <p>Guia completo do sistema AuraSkills no servidor</p>
 </header>
 
 <nav>
   <a href="#como-funciona">Como funciona</a>
-  <a href="#vanilla">Origens Vanilla</a>
-  <a href="#magic">Origens Mágicas</a>
+  <a href="#comandos">Comandos</a>
+  <a href="#combat">Combate</a>
+  <a href="#gather">Coleta</a>
+  <a href="#magic">Magia</a>
+  <a href="#stats">Stats</a>
+  <a href="#xp-guide">Guia de XP</a>
 </nav>
 
 <main>
 
+  <!-- COMO FUNCIONA -->
   <div id="como-funciona">
     <div class="section-title">📖 Como funciona</div>
     <div class="info-box">
-      <h3>Escolhendo sua origem</h3>
-      <p>Ao entrar no servidor pela primeira vez, você deverá escolher uma origem. Cada origem oferece habilidades únicas e fraquezas que mudam completamente a forma de jogar. Escolha com cuidado — sua origem define quem você é no PavaoVerso!</p>
+      <h3>Sistema de Skills</h3>
+      <p>O AuraSkills adiciona 11 skills ao servidor. Você ganha XP nas skills simplesmente jogando Minecraft — minerando, pescando, lutando, farmando e assim por diante. Cada nível que você sobe numa skill desbloqueia habilidades passivas e aumenta seus stats, tornando seu personagem mais forte.</p>
     </div>
     <div class="info-box">
-      <h3>Legenda</h3>
-      <p>
-        <span style="color:#7ec87e">✦ Verde</span> — Vantagem ou habilidade positiva<br>
-        <span style="color:#e25c5c">✖ Vermelho</span> — Desvantagem ou fraqueza<br>
-        <span style="color:#f5a623">◆ Laranja</span> — Habilidade especial ou neutra
-      </p>
+      <h3>Stats</h3>
+      <p>Cada skill eleva dois stats ao subir de nível. Stats como <strong style="color:#e27e7e">Strength</strong>, <strong style="color:#7ec87e">Health</strong>, <strong style="color:#9e9ee0">Luck</strong> e <strong style="color:#e2c87e">Wisdom</strong> afetam diretamente o seu desempenho em combate, coleta e sobrevivência.</p>
+    </div>
+    <div class="info-box">
+      <h3>Habilidades Passivas</h3>
+      <p>Cada skill tem até 5 habilidades passivas que são desbloqueadas nos primeiros níveis e ficam mais fortes a cada 5 níveis. Algumas skills também têm uma <strong style="color:#aaaaee">Mana Ability</strong> — uma habilidade especial que consome mana e tem cooldown.</p>
     </div>
   </div>
 
-  <div id="vanilla">
-    <div class="section-title">⚔️ Origens Vanilla</div>
-    <div class="origins-grid">
+  <!-- COMANDOS -->
+  <div id="comandos">
+    <div class="section-title">⌨️ Comandos</div>
+    <div class="info-box">
+      <h3>Comandos principais</h3>
+      <div class="cmd-block">/skills</div>
+      <p style="margin-bottom:0.5rem">Abre o menu principal com todas as suas skills e progresso.</p>
+      <div class="cmd-block">/stats</div>
+      <p style="margin-bottom:0.5rem">Abre o menu de stats mostrando seus atributos atuais.</p>
+      <div class="cmd-block">/skilltop</div>
+      <p style="margin-bottom:0.5rem">Mostra o ranking dos jogadores com mais pontos de skill.</p>
+      <div class="cmd-block">/skilltop [skill]</div>
+      <p style="margin-bottom:0.5rem">Mostra o ranking de uma skill específica (ex: /skilltop fishing).</p>
+      <div class="cmd-block">/skillrank</div>
+      <p>Mostra sua posição no ranking geral.</p>
+    </div>
+  </div>
 
-      <div class="origin-card">
+  <!-- COMBATE -->
+  <div id="combat">
+    <div class="section-title">⚔️ Skills de Combate</div>
+    <div class="skills-grid">
+
+      <div class="skill-card">
         <div class="card-header">
-          <div class="card-icon" style="background:#2a2a3a">👤</div>
+          <div class="card-icon" style="background:#3a1a1a">⚔️</div>
           <div>
-            <h3>Humano</h3>
-            <span class="tag tag-vanilla">Vanilla</span>
+            <h3>Fighting</h3>
+            <span class="card-tag tag-combat">Combate</span>
           </div>
         </div>
         <div class="card-body">
-          <div class="ability neutral"><span class="ability-icon"></span>Experiência normal, sem vantagens ou desvantagens</div>
+          <p style="font-size:0.8rem;color:#888;margin-bottom:0.5rem">Como ganhar XP:</p>
+          <div><span class="source-tag">Matar mobs</span><span class="source-tag">Matar jogadores</span></div>
+          <div class="divider"></div>
+          <p style="font-size:0.8rem;color:#888;margin-bottom:0.3rem">Stats levantados:</p>
+          <div class="stat-row">
+            <span class="stat-badge">💪 Strength</span>
+            <span class="stat-badge">❤️ Health</span>
+          </div>
+          <div class="divider"></div>
+          <p style="font-size:0.8rem;color:#888;margin-bottom:0.3rem">Habilidades:</p>
+          <ul class="ability-list">
+            <li>First Strike — dano extra no primeiro hit</li>
+            <li>Crit Chance — chance de crítico aumentada</li>
+            <li>Bleed — faz inimigos sangrarem</li>
+            <li>Parry — chance de bloquear ataques</li>
+            <li>No Debuff — resistência a efeitos negativos</li>
+          </ul>
         </div>
       </div>
 
-      <div class="origin-card">
+      <div class="skill-card">
         <div class="card-header">
-          <div class="card-icon" style="background:#2a1a1a">🕷️</div>
+          <div class="card-icon" style="background:#2a1a1a">🏹</div>
           <div>
-            <h3>Arácnide</h3>
-            <span class="tag tag-vanilla">Vanilla</span>
+            <h3>Archery</h3>
+            <span class="card-tag tag-combat">Combate</span>
           </div>
         </div>
         <div class="card-body">
-          <div class="ability positive"><span class="ability-icon"></span>Escala qualquer superfície sólida</div>
-          <div class="ability positive"><span class="ability-icon"></span>Se move dentro de teias, pode fabricar teias com 2 fios</div>
-          <div class="ability positive"><span class="ability-icon"></span>Prende inimigos em teias ao acertar</div>
-          <div class="ability positive"><span class="ability-icon"></span>Vê brilho em mobs dentro de teias</div>
+          <p style="font-size:0.8rem;color:#888;margin-bottom:0.5rem">Como ganhar XP:</p>
+          <div><span class="source-tag">Acertar mobs com arco</span><span class="source-tag">Matar com arco</span></div>
           <div class="divider"></div>
-          <div class="ability negative"><span class="ability-icon"></span>Só pode comer carne</div>
-          <div class="ability negative"><span class="ability-icon"></span>Apenas 7 corações</div>
-          <div class="ability negative"><span class="ability-icon"></span>Mais vulnerável a Bane of Arthropods</div>
+          <p style="font-size:0.8rem;color:#888;margin-bottom:0.3rem">Stats levantados:</p>
+          <div class="stat-row">
+            <span class="stat-badge">💪 Strength</span>
+            <span class="stat-badge">🍀 Luck</span>
+          </div>
+          <div class="divider"></div>
+          <ul class="ability-list">
+            <li>Crit Chance — críticos com flechas</li>
+            <li>Stun — chance de atordoar inimigos</li>
+            <li>Piercing — flechas atravessam inimigos</li>
+            <li>Quick Draw — velocidade de recarga</li>
+            <li>Infinity — chance de não consumir flechas</li>
+          </ul>
         </div>
       </div>
 
-      <div class="origin-card">
+      <div class="skill-card">
         <div class="card-header">
-          <div class="card-icon" style="background:#1a2a3a">🦅</div>
+          <div class="card-icon" style="background:#1a2a2a">🛡️</div>
           <div>
-            <h3>Aviário</h3>
-            <span class="tag tag-vanilla">Vanilla</span>
+            <h3>Defense</h3>
+            <span class="card-tag tag-combat">Combate</span>
           </div>
         </div>
         <div class="card-body">
-          <div class="ability positive"><span class="ability-icon"></span>Queda lenta ao não agachar</div>
-          <div class="ability positive"><span class="ability-icon"></span>Move-se mais rápido que jogadores normais</div>
-          <div class="ability positive"><span class="ability-icon"></span>Bota um ovo ao dormir a noite toda</div>
+          <p style="font-size:0.8rem;color:#888;margin-bottom:0.5rem">Como ganhar XP:</p>
+          <div><span class="source-tag">Tomar dano</span><span class="source-tag">Bloquear com escudo</span></div>
           <div class="divider"></div>
-          <div class="ability negative"><span class="ability-icon"></span>Só pode dormir acima de Y 86</div>
-          <div class="ability negative"><span class="ability-icon"></span>Não pode comer carne</div>
+          <p style="font-size:0.8rem;color:#888;margin-bottom:0.3rem">Stats levantados:</p>
+          <div class="stat-row">
+            <span class="stat-badge">🛡️ Toughness</span>
+            <span class="stat-badge">❤️ Health</span>
+          </div>
+          <div class="divider"></div>
+          <ul class="ability-list">
+            <li>Absorption — absorção de dano passiva</li>
+            <li>Mob Defender — menos dano de mobs</li>
+            <li>Immunity — resistência temporária após dano</li>
+            <li>Shielding — redução de dano com escudo</li>
+            <li>Golden Heart — corações dourados extras</li>
+          </ul>
         </div>
       </div>
 
-      <div class="origin-card">
+      <div class="skill-card">
         <div class="card-header">
-          <div class="card-icon" style="background:#3a1a0a">🔥</div>
+          <div class="card-icon" style="background:#2a2a1a">💨</div>
           <div>
-            <h3>Blazeborn</h3>
-            <span class="tag tag-vanilla">Vanilla</span>
+            <h3>Agility</h3>
+            <span class="card-tag tag-combat">Combate</span>
           </div>
         </div>
         <div class="card-body">
-          <div class="ability positive"><span class="ability-icon"></span>Imune a todo dano de fogo</div>
-          <div class="ability positive"><span class="ability-icon"></span>Causa dano extra quando em chamas</div>
-          <div class="ability positive"><span class="ability-icon"></span>Não pode ser envenenado</div>
+          <p style="font-size:0.8rem;color:#888;margin-bottom:0.5rem">Como ganhar XP:</p>
+          <div><span class="source-tag">Correr</span><span class="source-tag">Pular</span><span class="source-tag">Nadar</span></div>
           <div class="divider"></div>
-          <div class="ability negative"><span class="ability-icon"></span>Spawn padrão no Nether</div>
-          <div class="ability negative"><span class="ability-icon"></span>Toma dano na água</div>
-          <div class="ability negative"><span class="ability-icon"></span>Toma dano de bolas de neve e poções</div>
-        </div>
-      </div>
-
-      <div class="origin-card">
-        <div class="card-header">
-          <div class="card-icon" style="background:#1a2a1a">🪂</div>
-          <div>
-            <h3>Elítriano</h3>
-            <span class="tag tag-vanilla">Vanilla</span>
+          <p style="font-size:0.8rem;color:#888;margin-bottom:0.3rem">Stats levantados:</p>
+          <div class="stat-row">
+            <span class="stat-badge">💨 Speed</span>
+            <span class="stat-badge">🌀 Dodge</span>
           </div>
-        </div>
-        <div class="card-body">
-          <div class="ability positive"><span class="ability-icon"></span>Plana sem elytra com duplo clique no pulo</div>
-          <div class="ability positive"><span class="ability-icon"></span>Causa dano dobrado ao planar</div>
           <div class="divider"></div>
-          <div class="ability negative"><span class="ability-icon"></span>Não pode usar armadura melhor que correntes</div>
-          <div class="ability negative"><span class="ability-icon"></span>Fica lento com bloco acima da cabeça</div>
-          <div class="ability negative"><span class="ability-icon"></span>Toma dano cinético dobrado</div>
-        </div>
-      </div>
-
-      <div class="origin-card">
-        <div class="card-header">
-          <div class="card-icon" style="background:#0a1a2a">🌀</div>
-          <div>
-            <h3>Enderian</h3>
-            <span class="tag tag-vanilla">Vanilla</span>
-          </div>
-        </div>
-        <div class="card-body">
-          <div class="ability positive"><span class="ability-icon"></span>Joga pérola do fim a cada 30 segundos</div>
-          <div class="divider"></div>
-          <div class="ability negative"><span class="ability-icon"></span>Toma dano na água e poções</div>
-          <div class="ability negative"><span class="ability-icon"></span>Fica enjoado com abóboras</div>
-        </div>
-      </div>
-
-      <div class="origin-card">
-        <div class="card-header">
-          <div class="card-icon" style="background:#1a2a1a">🐱</div>
-          <div>
-            <h3>Felino</h3>
-            <span class="tag tag-vanilla">Vanilla</span>
-          </div>
-        </div>
-        <div class="card-body">
-          <div class="ability positive"><span class="ability-icon"></span>Não toma dano de queda</div>
-          <div class="ability positive"><span class="ability-icon"></span>Pula mais alto ao correr</div>
-          <div class="ability positive"><span class="ability-icon"></span>Passos não ativam Sculk Sensors</div>
-          <div class="ability positive"><span class="ability-icon"></span>Assusta Creepers</div>
-          <div class="ability positive"><span class="ability-icon"></span>Visão noturna fora da água</div>
-          <div class="divider"></div>
-          <div class="ability negative"><span class="ability-icon"></span>Apenas 9 corações</div>
-          <div class="ability negative"><span class="ability-icon"></span>Não quebra pedra natural em grupos de 3+</div>
-        </div>
-      </div>
-
-      <div class="origin-card">
-        <div class="card-header">
-          <div class="card-icon" style="background:#0a1a2a">🧜</div>
-          <div>
-            <h3>Merling</h3>
-            <span class="tag tag-vanilla">Vanilla</span>
-          </div>
-        </div>
-        <div class="card-body">
-          <div class="ability positive"><span class="ability-icon"></span>Respira na água</div>
-          <div class="ability positive"><span class="ability-icon"></span>Visão clara embaixo d'água</div>
-          <div class="ability positive"><span class="ability-icon"></span>Quebra blocos e nada mais rápido na água</div>
-          <div class="divider"></div>
-          <div class="ability negative"><span class="ability-icon"></span>Não respira fora da água</div>
-          <div class="ability negative"><span class="ability-icon"></span>Toma dano extra de Impaling</div>
-        </div>
-      </div>
-
-      <div class="origin-card">
-        <div class="card-header">
-          <div class="card-icon" style="background:#1a0a2a">👻</div>
-          <div>
-            <h3>Phantom</h3>
-            <span class="tag tag-vanilla">Vanilla</span>
-          </div>
-        </div>
-        <div class="card-body">
-          <div class="ability positive"><span class="ability-icon"></span>Atravessa blocos em Forma Fantasma</div>
-          <div class="ability positive"><span class="ability-icon"></span>Invisível em Forma Fantasma</div>
-          <div class="divider"></div>
-          <div class="ability negative"><span class="ability-icon"></span>Queima à luz do dia fora da Forma Fantasma</div>
-          <div class="ability negative"><span class="ability-icon"></span>Perde fome mais rápido em Forma Fantasma</div>
-          <div class="ability negative"><span class="ability-icon"></span>Apenas 7 corações</div>
-        </div>
-      </div>
-
-      <div class="origin-card">
-        <div class="card-header">
-          <div class="card-icon" style="background:#2a2a1a">🐚</div>
-          <div>
-            <h3>Shulk</h3>
-            <span class="tag tag-vanilla">Vanilla</span>
-          </div>
-        </div>
-        <div class="card-body">
-          <div class="ability positive"><span class="ability-icon"></span>9 slots de inventário que não são perdidos ao morrer</div>
-          <div class="ability positive"><span class="ability-icon"></span>Defesa natural sem armadura</div>
-          <div class="ability positive"><span class="ability-icon"></span>Quebra pedra natural sem picareta</div>
-          <div class="divider"></div>
-          <div class="ability negative"><span class="ability-icon"></span>Não pode usar escudo</div>
-          <div class="ability negative"><span class="ability-icon"></span>Perde fome mais rápido</div>
+          <ul class="ability-list">
+            <li>Dodge — chance de esquivar ataques</li>
+            <li>Swift — velocidade de movimento</li>
+            <li>Fleeting — velocidade extra com pouca vida</li>
+            <li>Surefootedness — imunidade a lentidão</li>
+            <li>Lightning — velocidade de ataque</li>
+          </ul>
+          <span class="mana-badge">⚡ Mana Ability: Agility — velocidade burst</span>
         </div>
       </div>
 
     </div>
   </div>
 
+  <!-- COLETA -->
+  <div id="gather">
+    <div class="section-title">⛏️ Skills de Coleta</div>
+    <div class="skills-grid">
+
+      <div class="skill-card">
+        <div class="card-header">
+          <div class="card-icon" style="background:#1a2a1a">🌾</div>
+          <div>
+            <h3>Farming</h3>
+            <span class="card-tag tag-gather">Coleta</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <p style="font-size:0.8rem;color:#888;margin-bottom:0.5rem">Como ganhar XP:</p>
+          <div><span class="source-tag">Colher plantações</span><span class="source-tag">Criar animais</span></div>
+          <div class="divider"></div>
+          <div class="stat-row">
+            <span class="stat-badge">💪 Strength</span>
+            <span class="stat-badge">📖 Wisdom</span>
+          </div>
+          <div class="divider"></div>
+          <ul class="ability-list">
+            <li>Bountiful Harvest — chance de drop duplo</li>
+            <li>Farmer — velocidade de colheita</li>
+            <li>Scythe Master — bônus com foices</li>
+            <li>Geneticist — melhores animais</li>
+            <li>Triple Harvest — chance de drop triplo</li>
+          </ul>
+          <span class="mana-badge">🌱 Mana Ability: Replenish — replanta automaticamente</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="card-header">
+          <div class="card-icon" style="background:#1a1a2a">🌿</div>
+          <div>
+            <h3>Foraging</h3>
+            <span class="card-tag tag-gather">Coleta</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <p style="font-size:0.8rem;color:#888;margin-bottom:0.5rem">Como ganhar XP:</p>
+          <div><span class="source-tag">Cortar árvores</span><span class="source-tag">Quebrar folhas</span></div>
+          <div class="divider"></div>
+          <div class="stat-row">
+            <span class="stat-badge">💪 Strength</span>
+            <span class="stat-badge">📖 Wisdom</span>
+          </div>
+          <div class="divider"></div>
+          <ul class="ability-list">
+            <li>Lumberjack — mais madeira por árvore</li>
+            <li>Botanical — drops extras de plantas</li>
+            <li>Nature's Gift — chance de item raro</li>
+            <li>Treecapitator — derruba árvores inteiras</li>
+            <li>Harvester — velocidade aumentada</li>
+          </ul>
+          <span class="mana-badge">🌲 Mana Ability: Treecapitator — derruba a árvore toda</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="card-header">
+          <div class="card-icon" style="background:#1a1a1a">💎</div>
+          <div>
+            <h3>Mining</h3>
+            <span class="card-tag tag-gather">Coleta</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <p style="font-size:0.8rem;color:#888;margin-bottom:0.5rem">Como ganhar XP:</p>
+          <div><span class="source-tag">Minerar blocos</span><span class="source-tag">Quebrar minérios</span></div>
+          <div class="divider"></div>
+          <div class="stat-row">
+            <span class="stat-badge">💪 Strength</span>
+            <span class="stat-badge">📖 Wisdom</span>
+          </div>
+          <div class="divider"></div>
+          <ul class="ability-list">
+            <li>Fortunate — aumenta Fortune passivo</li>
+            <li>Miner — velocidade de mineração</li>
+            <li>Blast Mining — explosões mais eficientes</li>
+            <li>Metal Detector — detecta minérios próximos</li>
+            <li>Experience Hunter — mais XP de minérios</li>
+          </ul>
+          <span class="mana-badge">💥 Mana Ability: Speed Mine — mineração ultra rápida</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="card-header">
+          <div class="card-icon" style="background:#0a1a2a">🎣</div>
+          <div>
+            <h3>Fishing</h3>
+            <span class="card-tag tag-gather">Coleta</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <p style="font-size:0.8rem;color:#888;margin-bottom:0.5rem">Como ganhar XP:</p>
+          <div><span class="source-tag">Pescar peixes</span><span class="source-tag">Achar tesouros</span></div>
+          <div class="divider"></div>
+          <div class="stat-row">
+            <span class="stat-badge">🍀 Luck</span>
+            <span class="stat-badge">❤️ Health</span>
+          </div>
+          <div class="divider"></div>
+          <ul class="ability-list">
+            <li>Fisher — velocidade de pesca</li>
+            <li>Treasure Hunter — chance de tesouro raro</li>
+            <li>Lucky Catch — drops extras de pesca</li>
+            <li>Grappler — velocidade do anzol</li>
+            <li>Epic Catch — itens épicos na pesca</li>
+          </ul>
+          <span class="mana-badge">🎣 Mana Ability: Epic Catch — pesca garantida de item raro</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="card-header">
+          <div class="card-icon" style="background:#1a1a0a">⛏️</div>
+          <div>
+            <h3>Excavation</h3>
+            <span class="card-tag tag-gather">Coleta</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <p style="font-size:0.8rem;color:#888;margin-bottom:0.5rem">Como ganhar XP:</p>
+          <div><span class="source-tag">Escavar terra/areia</span><span class="source-tag">Usar pá</span></div>
+          <div class="divider"></div>
+          <div class="stat-row">
+            <span class="stat-badge">💪 Strength</span>
+            <span class="stat-badge">📖 Wisdom</span>
+          </div>
+          <div class="divider"></div>
+          <ul class="ability-list">
+            <li>Spades Master — bônus com pás</li>
+            <li>Metal Detector — detecta itens enterrados</li>
+            <li>Lucky Spades — drops raros ao escavar</li>
+            <li>Giga Drill — escavação em área</li>
+            <li>Expedite — velocidade de escavação</li>
+          </ul>
+          <span class="mana-badge">🌀 Mana Ability: Giga Drill — escava área 3x3</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- MAGIA -->
   <div id="magic">
-    <div class="section-title">✨ Origens Mágicas</div>
-    <div class="info-box">
-      <h3>Atenção</h3>
-      <p>Todas as origens mágicas têm apenas 3 corações ao tocar água. Planeje suas aventuras aquáticas com cuidado!</p>
-    </div>
-    <div class="origins-grid">
+    <div class="section-title">✨ Skills de Magia & Utilidade</div>
+    <div class="skills-grid">
 
-      <div class="origin-card">
+      <div class="skill-card">
+        <div class="card-header">
+          <div class="card-icon" style="background:#1a1a2a">✨</div>
+          <div>
+            <h3>Enchanting</h3>
+            <span class="card-tag tag-magic">Magia</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <p style="font-size:0.8rem;color:#888;margin-bottom:0.5rem">Como ganhar XP:</p>
+          <div><span class="source-tag">Encantar itens</span><span class="source-tag">Usar mesa de encantamento</span></div>
+          <div class="divider"></div>
+          <div class="stat-row">
+            <span class="stat-badge">📖 Wisdom</span>
+            <span class="stat-badge">🍀 Luck</span>
+          </div>
+          <div class="divider"></div>
+          <ul class="ability-list">
+            <li>Enchanter — encantamentos mais baratos</li>
+            <li>Wisdom — mais XP de todas as fontes</li>
+            <li>Experience Hunter — mais XP ao matar</li>
+            <li>Lucky Table — chance de encantamento extra</li>
+            <li>Arcane Forging — repara sem perder encantamentos</li>
+          </ul>
+          <span class="mana-badge">📚 Mana Ability: Arcane Forging — reparo mágico</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
         <div class="card-header">
           <div class="card-icon" style="background:#1a2a1a">⚗️</div>
           <div>
-            <h3>Alquimista</h3>
-            <span class="tag tag-magic">Magia</span>
+            <h3>Alchemy</h3>
+            <span class="card-tag tag-magic">Magia</span>
           </div>
         </div>
         <div class="card-body">
-          <div class="ability positive"><span class="ability-icon"></span>Poções bebidas e lançadas são um nível mais fortes e duram o dobro</div>
-          <div class="ability positive"><span class="ability-icon"></span>Clique direito em cobre transforma em ouro (e vice-versa)</div>
+          <p style="font-size:0.8rem;color:#888;margin-bottom:0.5rem">Como ganhar XP:</p>
+          <div><span class="source-tag">Fabricar poções</span><span class="source-tag">Beber poções</span></div>
           <div class="divider"></div>
-          <div class="ability negative"><span class="ability-icon"></span>Causa apenas 0.75x de dano</div>
-          <div class="ability negative"><span class="ability-icon"></span>Apenas 3 corações ao tocar água</div>
+          <div class="stat-row">
+            <span class="stat-badge">💚 Regeneration</span>
+            <span class="stat-badge">📖 Wisdom</span>
+          </div>
+          <div class="divider"></div>
+          <ul class="ability-list">
+            <li>Alchemist — poções duram mais tempo</li>
+            <li>Brewer — mais doses por poção</li>
+            <li>Splasher — área de splash aumentada</li>
+            <li>Lingering — poções persistem mais no chão</li>
+            <li>Sugar Rush — velocidade temporária</li>
+          </ul>
+          <span class="mana-badge">🧪 Mana Ability: Absorption — absorção de dano</span>
         </div>
       </div>
 
-      <div class="origin-card">
-        <div class="card-header">
-          <div class="card-icon" style="background:#1a1a2a">🔮</div>
-          <div>
-            <h3>Telecinético</h3>
-            <span class="tag tag-magic">Magia</span>
-          </div>
-        </div>
-        <div class="card-body">
-          <div class="ability positive"><span class="ability-icon"></span>Interage com blocos e entidades de maior distância</div>
-          <div class="ability positive"><span class="ability-icon"></span>Drops de entidades e blocos vão direto ao inventário</div>
-          <div class="divider"></div>
-          <div class="ability negative"><span class="ability-icon"></span>Causa apenas 0.75x de dano</div>
-          <div class="ability negative"><span class="ability-icon"></span>Apenas 3 corações ao tocar água</div>
-        </div>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div id="stats">
+    <div class="section-title">📊 Stats</div>
+    <div class="info-box">
+      <h3>O que são stats?</h3>
+      <p>Stats são atributos do seu personagem que aumentam conforme você sobe de nível nas skills. Use <strong>/stats</strong> para ver seus stats atuais.</p>
+    </div>
+
+    <div class="skills-grid">
+      <div class="info-box">
+        <h3>💪 Strength</h3>
+        <p>Aumenta o dano causado em combate. Fontes: Fighting, Archery, Farming, Foraging, Mining, Excavation.</p>
+      </div>
+      <div class="info-box">
+        <h3>❤️ Health</h3>
+        <p>Aumenta o número máximo de corações. Fontes: Fighting, Defense, Fishing.</p>
+      </div>
+      <div class="info-box">
+        <h3>🛡️ Toughness</h3>
+        <p>Reduz o dano recebido de ataques. Fonte principal: Defense.</p>
+      </div>
+      <div class="info-box">
+        <h3>💚 Regeneration</h3>
+        <p>Aumenta a velocidade de regeneração de vida. Fonte principal: Alchemy.</p>
+      </div>
+      <div class="info-box">
+        <h3>🍀 Luck</h3>
+        <p>Aumenta a chance de drops raros e melhores recompensas. Fontes: Archery, Fishing.</p>
+      </div>
+      <div class="info-box">
+        <h3>📖 Wisdom</h3>
+        <p>Aumenta o XP ganho em todas as atividades. Fontes: Farming, Foraging, Mining, Excavation, Enchanting, Alchemy.</p>
+      </div>
+      <div class="info-box">
+        <h3>💨 Speed</h3>
+        <p>Aumenta a velocidade de movimento. Fonte principal: Agility.</p>
+      </div>
+      <div class="info-box">
+        <h3>🌀 Dodge</h3>
+        <p>Chance de esquivar completamente de um ataque. Fonte principal: Agility.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- GUIA DE XP -->
+  <div id="xp-guide">
+    <div class="section-title">⚡ Guia de XP — O que dá mais XP em cada skill</div>
+    <div class="info-box">
+      <h3>💡 Dica geral</h3>
+      <p>O multiplicador de XP do stat <strong>Wisdom</strong> (levantado por Mining, Farming, Enchanting etc.) aumenta o XP ganho em todas as skills. Investir em Wisdom cedo acelera todo o resto!</p>
+    </div>
+    <div class="skills-grid">
+
+      <div class="info-box">
+        <h3>🌾 Farming — Melhores fontes</h3>
+        <p>
+          🥇 <strong>Trigo em massa</strong> — plantação grande com auto-colheita<br>
+          🥈 <strong>Cana-de-açúcar</strong> — crescimento rápido, XP constante<br>
+          🥉 <strong>Cenoura/Batata</strong> — drop alto por bloco<br>
+          <span style="color:#888;font-size:0.8rem">Use a Mana Ability Replenish para replante automático!</span>
+        </p>
       </div>
 
-      <div class="origin-card">
-        <div class="card-header">
-          <div class="card-icon" style="background:#1a2a1a">💚</div>
-          <div>
-            <h3>Curandeiro</h3>
-            <span class="tag tag-magic">Magia</span>
-          </div>
-        </div>
-        <div class="card-body">
-          <div class="ability positive"><span class="ability-icon"></span>Sobrevive à morte uma vez a cada 10 minutos</div>
-          <div class="ability positive"><span class="ability-icon"></span>Clique direito em algo dá Regeneration 2 por 10 segundos</div>
-          <div class="ability positive"><span class="ability-icon"></span>Regeneration 2 infinito ao ficar parado</div>
-          <div class="divider"></div>
-          <div class="ability negative"><span class="ability-icon"></span>Causa apenas 0.75x de dano</div>
-          <div class="ability negative"><span class="ability-icon"></span>Apenas 3 corações ao tocar água</div>
-        </div>
+      <div class="info-box">
+        <h3>🌿 Foraging — Melhores fontes</h3>
+        <p>
+          🥇 <strong>Carvalho/Bétula em área</strong> — muitos troncos por árvore<br>
+          🥈 <strong>Madeira de selva</strong> — troncos altos = mais XP<br>
+          🥉 <strong>Cogumelos gigantes</strong> — quebra rápida<br>
+          <span style="color:#888;font-size:0.8rem">Use Treecapitator para derrubar árvores inteiras de uma vez!</span>
+        </p>
       </div>
 
-      <div class="origin-card">
-        <div class="card-header">
-          <div class="card-icon" style="background:#2a1a2a">👁️</div>
-          <div>
-            <h3>Hipnotizador</h3>
-            <span class="tag tag-magic">Magia</span>
-          </div>
-        </div>
-        <div class="card-body">
-          <div class="ability positive"><span class="ability-icon"></span>Clique direito em monstro faz ele atacar o último alvo que você acertou</div>
-          <div class="ability positive"><span class="ability-icon"></span>Clique direito em jogador dá Nausea por 30 segundos</div>
-          <div class="divider"></div>
-          <div class="ability negative"><span class="ability-icon"></span>Causa apenas 0.75x de dano</div>
-          <div class="ability negative"><span class="ability-icon"></span>Apenas 3 corações ao tocar água</div>
-        </div>
+      <div class="info-box">
+        <h3>💎 Mining — Melhores fontes</h3>
+        <p>
+          🥇 <strong>Minério de diamante/esmeralda</strong> — XP muito alto<br>
+          🥈 <strong>Minério de ouro</strong> — bom XP, comum no Nether<br>
+          🥉 <strong>Minério de redstone</strong> — abundante no Y -58<br>
+          <span style="color:#888;font-size:0.8rem">Strip mining no Y -58 é o método mais eficiente!</span>
+        </p>
       </div>
 
-      <div class="origin-card">
-        <div class="card-header">
-          <div class="card-icon" style="background:#1a0a0a">💀</div>
-          <div>
-            <h3>Necromante</h3>
-            <span class="tag tag-magic">Magia</span>
-          </div>
-        </div>
-        <div class="card-body">
-          <div class="ability positive"><span class="ability-icon"></span>Mortos-vivos próximos atacam o que você atacar</div>
-          <div class="ability positive"><span class="ability-icon"></span>Ressuscita jogadores mortos próximos com soco no ar</div>
-          <div class="ability positive"><span class="ability-icon"></span>Mais vida e dano no Nether</div>
-          <div class="ability positive"><span class="ability-icon"></span>Mortos-vivos não te atacam sem provocação</div>
-          <div class="divider"></div>
-          <div class="ability negative"><span class="ability-icon"></span>Menos vida e dano fora do Nether</div>
-          <div class="ability negative"><span class="ability-icon"></span>Aldeões recusam negociar com você</div>
-          <div class="ability negative"><span class="ability-icon"></span>Apenas 3 corações ao tocar água</div>
-        </div>
+      <div class="info-box">
+        <h3>🎣 Fishing — Melhores fontes</h3>
+        <p>
+          🥇 <strong>Pescar peixes normais</strong> — XP base constante<br>
+          🥈 <strong>Tesouros</strong> — XP alto mas raro<br>
+          🥉 <strong>Pesca em área aberta</strong> — mais chance de sucesso<br>
+          <span style="color:#888;font-size:0.8rem">Vara com Luck of the Sea III + Lure III maximiza XP/hora!</span>
+        </p>
       </div>
 
-      <div class="origin-card">
-        <div class="card-header">
-          <div class="card-icon" style="background:#1a1a1a">👤</div>
-          <div>
-            <h3>Espírito</h3>
-            <span class="tag tag-magic">Magia</span>
-          </div>
-        </div>
-        <div class="card-body">
-          <div class="ability positive"><span class="ability-icon"></span>Passos não ativam Sculk Sensors</div>
-          <div class="ability positive"><span class="ability-icon"></span>Invisível ao ficar parado</div>
-          <div class="ability positive"><span class="ability-icon"></span>Mais vida e dano no Nether</div>
-          <div class="divider"></div>
-          <div class="ability negative"><span class="ability-icon"></span>Menos vida e dano fora do Nether</div>
-          <div class="ability negative"><span class="ability-icon"></span>Apenas 3 corações ao tocar água</div>
-        </div>
+      <div class="info-box">
+        <h3>⛏️ Excavation — Melhores fontes</h3>
+        <p>
+          🥇 <strong>Areia/Cascalho em massa</strong> — muito volume rápido<br>
+          🥈 <strong>Terra em planícies</strong> — fácil de achar em grande quantidade<br>
+          🥉 <strong>Argila no fundo de rios</strong> — XP decente<br>
+          <span style="color:#888;font-size:0.8rem">Use Giga Drill para escavar área 3x3 com mana!</span>
+        </p>
       </div>
 
-      <div class="origin-card">
-        <div class="card-header">
-          <div class="card-icon" style="background:#1a0a2a">🩸</div>
-          <div>
-            <h3>Bruxo</h3>
-            <span class="tag tag-magic">Magia</span>
-          </div>
-        </div>
-        <div class="card-body">
-          <div class="ability positive"><span class="ability-icon"></span>Absorve vida ao matar — até 30 corações extras</div>
-          <div class="ability positive"><span class="ability-icon"></span>Aplica efeito negativo ao acertar por 15 segundos</div>
-          <div class="ability positive"><span class="ability-icon"></span>Mortos-vivos não te atacam sem provocação</div>
-          <div class="divider"></div>
-          <div class="ability negative"><span class="ability-icon"></span>Não pode usar encantamentos ou poções</div>
-          <div class="ability negative"><span class="ability-icon"></span>Aldeões recusam negociar com você</div>
-          <div class="ability negative"><span class="ability-icon"></span>Apenas 3 corações ao tocar água</div>
-        </div>
+      <div class="info-box">
+        <h3>⚔️ Fighting — Melhores fontes</h3>
+        <p>
+          🥇 <strong>Mobs de dungeon</strong> — XP alto por kill<br>
+          🥈 <strong>Spawner farm</strong> — kills constantes e rápidas<br>
+          🥉 <strong>Mobs do LevelledMobs em nível alto</strong> — XP multiplicado pelo nível<br>
+          <span style="color:#888;font-size:0.8rem">Mobs mais distantes do spawn têm nível maior e dão mais XP!</span>
+        </p>
       </div>
 
-      <div class="origin-card">
-        <div class="card-header">
-          <div class="card-icon" style="background:#0a0a1a">🌑</div>
-          <div>
-            <h3>Shadowmancer</h3>
-            <span class="tag tag-magic">Magia</span>
-          </div>
-        </div>
-        <div class="card-body">
-          <div class="ability positive"><span class="ability-icon"></span>Completamente invisível e ininteragível no escuro</div>
-          <div class="ability positive"><span class="ability-icon"></span>Dano aumentado no escuro</div>
-          <div class="divider"></div>
-          <div class="ability negative"><span class="ability-icon"></span>Pega fogo na luz (até de tochas)</div>
-          <div class="ability negative"><span class="ability-icon"></span>Dano reduzido na luz</div>
-          <div class="ability negative"><span class="ability-icon"></span>Toma dano dobrado de fogo</div>
-          <div class="ability negative"><span class="ability-icon"></span>Fire Resistance não funciona</div>
-          <div class="ability negative"><span class="ability-icon"></span>Apenas 3 corações ao tocar água</div>
-        </div>
+      <div class="info-box">
+        <h3>🏹 Archery — Melhores fontes</h3>
+        <p>
+          🥇 <strong>Acertar mobs com arco</strong> — XP por hit, não só por kill<br>
+          🥈 <strong>Esqueletos em spawner</strong> — rápido e contínuo<br>
+          🥉 <strong>Mobs grandes</strong> — mais hits por mob = mais XP<br>
+          <span style="color:#888;font-size:0.8rem">Arco com Power V + Infinity é o ideal para farming!</span>
+        </p>
+      </div>
+
+      <div class="info-box">
+        <h3>🛡️ Defense — Melhores fontes</h3>
+        <p>
+          🥇 <strong>Tomar dano com boa armadura</strong> — mais dano absorvido = mais XP<br>
+          🥈 <strong>Bloquear com escudo</strong> — XP por bloqueio<br>
+          🥉 <strong>Lutar contra mobs de alto nível</strong> — mais dano recebido<br>
+          <span style="color:#888;font-size:0.8rem">Armadura completa de diamante/netherite maximiza o XP de defesa!</span>
+        </p>
+      </div>
+
+      <div class="info-box">
+        <h3>💨 Agility — Melhores fontes</h3>
+        <p>
+          🥇 <strong>Correr longas distâncias</strong> — XP por bloco percorrido<br>
+          🥈 <strong>Pular constantemente</strong> — XP por pulo<br>
+          🥉 <strong>Nadar</strong> — XP por movimentação na água<br>
+          <span style="color:#888;font-size:0.8rem">Construir uma pista de corrida longa é o método mais eficiente!</span>
+        </p>
+      </div>
+
+      <div class="info-box">
+        <h3>✨ Enchanting — Melhores fontes</h3>
+        <p>
+          🥇 <strong>Encantar livros nível 30</strong> — XP muito alto por encantamento<br>
+          🥈 <strong>Encantar ferramentas/armas</strong> — XP base alto<br>
+          🥉 <strong>Usar Grindstone</strong> — XP por nível de encantamento removido<br>
+          <span style="color:#888;font-size:0.8rem">Mesa de encantamento com 15 estantes ao redor maximiza o nível!</span>
+        </p>
+      </div>
+
+      <div class="info-box">
+        <h3>⚗️ Alchemy — Melhores fontes</h3>
+        <p>
+          🥇 <strong>Fabricar poções de força/velocidade</strong> — XP alto por poção<br>
+          🥈 <strong>Beber poções regularmente</strong> — XP por consumo<br>
+          🥉 <strong>Splash potions em mobs</strong> — XP por splash<br>
+          <span style="color:#888;font-size:0.8rem">Fazer poções em lote no brewing stand é o método mais eficiente!</span>
+        </p>
       </div>
 
     </div>
@@ -552,7 +736,7 @@
 </main>
 
 <footer>
-  PavaoVerso 2026 — Wiki de Origens • mc.pavaoverso.bernardowo.dev
+  PavaoVerso 2026 — Wiki de Skills • mc.pavaoverso.bernardowo.dev
 </footer>
 
 </body>
